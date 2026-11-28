@@ -815,3 +815,11 @@ Work Log:
 - **پیاده‌سازی**: hreflang دوسویه (fa/en/x-default) برای costs، blog، appointment، gallery، chin-surgery، dental-implant، implant-pasdaran، surgery-care — طبق نگاشت lang-map؛ عطف مرئی مقالات «نویسنده و بازبینی پزشکی» برای هم‌خوانی متن مرئی با reviewedBy اسکیما (الزام YMYL)
 - QA صفر خطا + بیلد + دیپلوی + راستی‌آزمایی زندهٔ ۸/۸ صفحه
 - باقی‌مانده (تصمیم کاربر/دستی): Request indexing در GSC؛ تعیین معنای آمار «۱۰۹٪» کارت فارسی؛ مقایسهٔ GSC یک هفته بعد از پایان رول‌اوت کور آپدیت
+
+## 2026-11-28 — چک‌لیست کامل فنی سئو (کامیت cbcfedd)
+
+- ممیزی ۲۱ بندی روی سایت زنده + ریپو: robots.txt (Googlebot باز + خط Sitemap)، بدون noindex، canonical تک، h1 واحد، alt کامل، 404 واقعی، 16 ریدایرکت 301 موجود + 308 پروتکل/دامنه، بدون لینک شکسته، بدون صفحهٔ یتیم، بدون پاپاپ — همه سالم از قبل
+- اصلاح ۱ (سرعت): وبلاگ و مقاله از force-dynamic به ISR (revalidate=300) — TTFB ~۱ ثانیه → کش؛ بازدیدها مستقل از کش (api/track)
+- اصلاح ۲ (GSC): مسیر متاتگ google-site-verification با env `GOOGLE_SITE_VERIFICATION` در layout — توکن منتظر کاربر
+- گالری ۷۶۰ کلمه متن دارد → کم‌محتوا نیست؛ هیچ ادغامی لازم نبود
+- گزارش کامل: docs/seo/technical-seo-audit-2026-11-28.md — مانده: توکن GSC، تأیید زندهٔ ISR روی هاست، ISR لندینگ‌ها (دور بعد)
