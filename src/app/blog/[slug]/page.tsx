@@ -20,7 +20,10 @@ import { keywordsForSlug } from "@/lib/seo-keywords";
 import { db } from "@/lib/db";
 import { SITE } from "@/lib/data";
 
-export const dynamic = "force-dynamic";
+/* ISR به‌جای force-dynamic: TTFB مقاله‌ها روی هاست اشتراکی از ~۱ ثانیه به
+   چند ده میلی‌ثانیه می‌رسد؛ بازدیدها از /api/track جدا می‌آیند و حداکثر
+   ۵ دقیقه کهنگی قابل قبول است (مقاله‌ها به‌ندرت ویرایش می‌شوند). */
+export const revalidate = 300;
 
 type Props = { params: Promise<{ slug: string }> };
 

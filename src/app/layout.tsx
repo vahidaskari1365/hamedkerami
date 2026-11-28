@@ -82,10 +82,15 @@ export async function generateMetadata(): Promise<Metadata> {
      (اگر اینجا canonical="/" می‌ماند، صفحاتی که تعریف نمی‌کردند duplicate معرفی می‌شدند) */
   /* تأیید مالکیت Bing Webmaster Tools — کد از پنل بینگ؛ متاتگ msvalidate.01
      + فایل BingSiteAuth.xml (هر دو روش پوشش داده شده) */
+  /* تأیید مالکیت Google Search Console — توکن «برچسب HTML» از GSC را در
+     متغیر محیطی GOOGLE_SITE_VERIFICATION بگذارید؛ خالی باشد متاتگ رندر نمی‌شود */
   verification: {
     other: {
       "msvalidate.01": "a45bb99f393b45e9b26fd44e23bb561b",
     },
+    ...(process.env.GOOGLE_SITE_VERIFICATION
+      ? { google: process.env.GOOGLE_SITE_VERIFICATION }
+      : {}),
   },
   category: "Health",
   manifest: "/manifest.json",

@@ -4,7 +4,9 @@ import { BlogPage } from "@/components/pages/blog";
 import { JsonLdScript, breadcrumbLd } from "@/components/schema";
 import { SITE } from "@/lib/data";
 
-export const dynamic = "force-dynamic";
+/* ISR — فهرست مقاله‌ها حداکثر ۵ دقیقه کهنه می‌شود؛ مقالهٔ جدید در اولین
+   درخواست بعد از انتشار خودش ساخته و کش می‌شود. */
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: { absolute: "وبلاگ آموزشی جراحی فک و صورت | مقالات دکتر حامد کرمانی" },
