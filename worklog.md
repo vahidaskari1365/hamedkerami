@@ -823,3 +823,13 @@ Work Log:
 - اصلاح ۲ (GSC): مسیر متاتگ google-site-verification با env `GOOGLE_SITE_VERIFICATION` در layout — توکن منتظر کاربر
 - گالری ۷۶۰ کلمه متن دارد → کم‌محتوا نیست؛ هیچ ادغامی لازم نبود
 - گزارش کامل: docs/seo/technical-seo-audit-2026-11-28.md — مانده: توکن GSC، تأیید زندهٔ ISR روی هاست، ISR لندینگ‌ها (دور بعد)
+
+## 2026-11-28 (ادامه) — توکن GSC بدون دخالت کاربر حل شد (کامیت 23cd66f)
+
+- کاربر گفت مسیر «HTML tag» را در GSC پیدا نمی‌کند؛ بررسی سه‌گانه انجام شد:
+  تاریخچهٔ گیت (هرگز توکن نبود)، فایل public (فقط BingSiteAuth.xml)، و **رکورد TXT دامنه**
+- رکورد TXT دامنه `google-site-verification=RauesoF4vdHuQZmDoIoEZ4H-KmpqLTyHH7_ceS8iAd4`
+  را نشان داد → مالکیت GSC از قبل با روش «دامنه» تأیید شده؛ توکن متاتگ همان توکن DNS است
+- متاتگ با همین توکن مستقیم در layout ست شد (env اولویت دارد اگر روزی ست شود) — نیازی به env/UI نیست
+- راستی‌آزمایی زنده: `<meta name="google-site-verification" content="RauesoF4v..."/>` در HTML هوم
+- گزارش docs/seo/technical-seo-audit-2026-11-28.md به‌روز شد: بند ۲۰ چک‌لیست ✅
