@@ -8,7 +8,6 @@ import { AnimatedShinyText, BorderBeam } from "@/components/magicui";
 import { useContent } from "@/lib/content-context";
 import { waLink, faToEnDigits } from "@/lib/data";
 import { COSTS_FAQ } from "@/lib/costs-faq";
-import { jalaliDisplay, tehranToday } from "@/lib/jalali";
 
 /* ============================================================
    صفحه هزینه ها — Pricing Suite (بازطراحی UI/UX)
@@ -337,7 +336,11 @@ export function CostsPage() {
             </svg>
           </span>
           <p className="text-xs leading-6 text-foreground/70">
-            <span suppressHydrationWarning className="font-black text-ink">آخرین به‌روزرسانی تعرفه‌ها: {jalaliDisplay(tehranToday())}</span>
+            {/* تاریخ واقعی آخرین بازبینی تعرفه — ثابت، نه امروزِ هر روز:
+                هدر و فوتر باید دو تاریخ صادق و هم‌خوان بدهند (تعرفه‌ها در
+                بازبینی سراسری ۱ آذر ۱۴۰۵ تعیین شد؛ تازگی کل محتوا در فوتر
+                از دیتابیس می‌آید). با هر بازبینی سالانه، این ثابت به‌روز شود. */}
+            <span suppressHydrationWarning className="font-black text-ink">آخرین به‌روزرسانی تعرفه‌ها: ۱ آذر ۱۴۰۵</span>
             <span className="mx-2 text-ink/25" aria-hidden>•</span>
             بازبینی سراسری تعرفه‌ها هر سال در <b className="text-teal-3">۱ آذر</b> انجام می‌شود؛ این صفحه مرجع زنده قیمت است.
           </p>

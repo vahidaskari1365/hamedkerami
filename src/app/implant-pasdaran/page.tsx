@@ -50,7 +50,7 @@ export default async function ImplantPasdaranPage() {
       streetAddress: "بلوار کشاورز، تقاطع جمالزاده، ساختمان پزشکان کوثر، طبقه ۳ واحد ۱۲",
     },
     areaServed: ["تهران", "پاسداران", "نیاوران", "الهیه", "شمال تهران", "مرکز تهران"],
-    priceRange: "۲۴ تا ۱۱۰ میلیون تومان به ازای هر واحد ایمپلنت",
+    priceRange: "۲۴ تا ۱۱۰ میلیون تومان به ازای هر واحد ایمپلنت (تعرفه ۱۴۰۵)",
   };
 
   return <LandingPageView data={data} url={LANDING_URLS["implant-pasdaran"]} serviceLd={serviceLd} reviews={reviews} videos={videosForPage("implant-pasdaran")} />;
