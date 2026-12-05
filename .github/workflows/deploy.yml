@@ -57,6 +57,9 @@ jobs:
           cp db/init.db deploy/db/init.db
           [ -f db/landing-sync.json ] && cp db/landing-sync.json deploy/db/landing-sync.json || true
           echo "restart-$(date +%s)" > deploy/tmp/restart.txt
+          # نشان نسخهٔ دیپلوی‌شده — /api/build-info آن را برمی‌گرداند تا
+          # step «Verify live build» بتواند اثبات کند نسخهٔ واقعاً زنده است
+          echo "${GITHUB_SHA:0:7}" > deploy/.next/standalone/.build-sha
           rm -rf deploy/.next/standalone/node_modules/.cache 2>/dev/null || true
           du -sh deploy/* 2>/dev/null || true
 
@@ -64,20 +67,25 @@ jobs:
         run: tar -czf /tmp/deploy-package.tar.gz -C deploy . && ls -lh /tmp/deploy-package.tar.gz
 
       # ---------- دیپلوی با cPanel UAPI (HTTPS:2083) ----------
+      # fail-fast: خروجی UAPI پردازش و خطایش بلعیده نمی‌شود — قبلاً خطاهای
+      # آپلود زیر `| head` و echo پایانی پنهان می‌شدند و ران سبزِ کاذب می‌گرفت
       - name: Upload package via UAPI
         if: env.DEPLOY_READY == 'true'
         run: |
-          curl -sf --retry 3 --retry-delay 5 --max-time 1800 \
+          set -euo pipefail
+          RESP=$(curl -sf --retry 3 --retry-delay 5 --max-time 1800 \
             -H "Authorization: cpanel ${{ secrets.CPANEL_USER }}:${{ secrets.CPANEL_API_TOKEN }}" \
             -F "dir=${{ env.APP_DIR }}" \
             -F "overwrite=1" \
             -F "file=@/tmp/deploy-package.tar.gz" \
-            "https://${{ secrets.CPANEL_HOST }}:2083/execute/Fileman/upload_files" \
-            | head -c 300; echo
+            "https://${{ secrets.CPANEL_HOST }}:2083/execute/Fileman/upload_files")
+          echo "$RESP" | head -c 400; echo
+          echo "$RESP" | grep -q '"status":1' || { echo "::error::آپلود UAPI status!=1 — پاسخ بالا را ببینید"; exit 1; }
 
       - name: Install bootstrap server.js + restart Passenger via UAPI
         if: env.DEPLOY_READY == 'true'
         run: |
+          set -euo pipefail
           AUTH="Authorization: cpanel ${{ secrets.CPANEL_USER }}:${{ secrets.CPANEL_API_TOKEN }}"
           API="https://${{ secrets.CPANEL_HOST }}:2083/execute/Fileman"
           # بوت‌استرپ = همان server.js مخزن (تک منبع حقیقت — دیگر heredoc تکراری نیست):
@@ -85,22 +93,39 @@ jobs:
           # (قبلاً tar مستقیم روی ROOT باز می‌شد و باندل‌های قدیمی مثل sitemap.xml
           #  از بیلدهای قبل روی سرور می‌ماندند و نسخه کهنه سرو می‌شد)
           cp server.js /tmp/bootstrap.js
-          curl -sf --retry 3 --retry-delay 5 --max-time 120 \
+          RESP1=$(curl -sf --retry 3 --retry-delay 5 --max-time 120 \
             -H "$AUTH" \
             -F "dir=${{ env.APP_DIR }}" \
             -F "file=server.js" \
             -F "overwrite=1" \
             -F "content=</tmp/bootstrap.js" \
-            "$API/save_file_content" >/dev/null
+            "$API/save_file_content")
+          echo "$RESP1" | grep -q '"status":1' || { echo "::error::ذخیرهٔ server.js ناموفق: $RESP1"; exit 1; }
           # سیگنال ری‌استارت Passenger
-          curl -sf --retry 3 --retry-delay 5 --max-time 120 \
+          RESP2=$(curl -sf --retry 3 --retry-delay 5 --max-time 120 \
             -H "$AUTH" \
             -F "dir=${{ env.APP_DIR }}/tmp" \
             -F "file=restart.txt" \
             -F "overwrite=1" \
             -F "content=restart-$(date +%s)" \
-            "$API/save_file_content" >/dev/null
+            "$API/save_file_content")
+          echo "$RESP2" | grep -q '"status":1' || { echo "::error::ری‌استارت Passenger ناموفق: $RESP2"; exit 1; }
           echo "bootstrap + restart signal OK"
+
+      # اثبات دیپلوی: نسخهٔ زندهٔ سایت باید همان شای پوش باشد
+      - name: Verify live build
+        if: env.DEPLOY_READY == 'true'
+        run: |
+          set -euo pipefail
+          sleep 60
+          LIVE=""
+          for i in 1 2 3 4 5; do
+            LIVE=$(curl -sf --max-time 60 "https://${{ env.SITE_HOST }}/api/build-info" | python3 -c 'import json,sys;print(json.load(sys.stdin).get("build",""))' || true)
+            [ "$LIVE" = "${GITHUB_SHA:0:7}" ] && break
+            echo "تلاش $i: live=$LIVE در حال انتظار…" && sleep 45
+          done
+          echo "live=$LIVE pushed=${GITHUB_SHA:0:7}"
+          [ "$LIVE" = "${GITHUB_SHA:0:7}" ] || { echo "::error::نسخهٔ زنده با پوش یکی نیست — آپلود/اکسترکت واقعاً ننشسته است"; exit 1; }
 
       # کانفیگ SDK هوش مصنوعی برای ایجنت‌های بلاگ روزانه — بدون این فایل
       # ZAI.create() روی سرور خطا می‌دهد و مقاله‌ی روزانه هرگز منتشر نمی‌شود.
