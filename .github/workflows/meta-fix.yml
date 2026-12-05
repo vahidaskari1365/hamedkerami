@@ -7,6 +7,12 @@ name: Article meta description fix (keyword-bearing SERP text)
 
 on:
   workflow_dispatch:
+  # خودکار: هر تغییر مانیفست متا روی main → پخش فوری روی سرور،
+  # بدون نیاز به run دستی از تب Actions
+  push:
+    branches: [main]
+    paths:
+      - "content-fixes/meta-manifest.json"
 
 concurrency:
   group: meta-fix
