@@ -60,6 +60,7 @@ uv run geo audit --url https://dr-kermani.com
 - ۲۰۲۶-۱۰-۲۳: **۷۷/۱۰۰** (بعد از پیاده‌سازی endpoint های AI → انتظار ۸۵+)
 - ۲۰۲۶-۱۰-۲۴: **۸۱/۱۰۰** — ChatGPT ۶۳، Perplexity ۵۰، Google AI ۸۹. اقدام امروز: لینک RSS hoisted در head + قرارداد کیفیت `docs/standards.md` + نصب ۵ اسکیل طراحی در `agent-skills/`. یافته‌های باز (پذیرفته‌شده): تاریخ نامرئی (تصمیم کاربر)، نیم‌فاصله = false positive فارسی، ۴۹ عنصر sr-only (الگوی a11y)، نبود لینک Knowledge Graph خارجی (ویکی‌پدیا/لینکدین وجود ندارد)
 - ۲۰۲۶-۱۰-۲۴ (بعدازظهر): **۸۷/۱۰۰** ✅ هدف ۸۵+ محقق شد — ChatGPT ۷۳، Perplexity ۶۰، Google AI ۸۹، Instruction-following ۹۰ (aria-live ✅). رفع‌ها: فیلدهای سطح اول `name/description` در summary.json و `name/capabilities` در service.json (استاندارد geo-checklist.dev)، اسکیمای `MedicalOrganization#clinic` کنار `Physician` (تشخیص Organization + تماس + سازگاری برند)، ناحیه aria-live سراسری. یافته‌های باقی‌مانده (پذیرفته‌شده/برای بعد از ۱۰ مقاله): «برند ناسازگار» = پسوند متفاوت title/H1 (ریشه برند یکسان — تصمیم طراحی)، KG خارجی ندارد (واقعیت موجود)، ۴۹ عنصر opacity:0 = state اولیه انیمیشن اسکرول (false positive، کلوکینگ نیست)، نیم‌فاصله = الزام تایپوگرافی فارسی، RAG-chunk ۳۵ = مخصوص صفحه اصلی (سطح RAG مقالات است)
+- ۲۰۲۶-۱۲-۰۶: **۸۸/۱۰۰** — سه پیشنهاد ابزار راستی‌آزمایی شد: «llms.txt نیست» false negative به‌خاطر stall اتصال بین‌المللی (فایل زنده و citation-ready است)، «sameAs» از قبل در layout.tsx هست؛ فقط لیبل فرم نوبت‌دهی باز است. گزارش دیاگ و اقدامات بعدی: `docs/seo/seo-roadmap-2026-12-06.md`
 
 ## ۴) claude-seo (AgriciDaniel) — ✅ نصب شد؛ ممیزی پنج‌استانداره و دروازه کیفیت
 
