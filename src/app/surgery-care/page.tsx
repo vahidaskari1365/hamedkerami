@@ -5,7 +5,9 @@ import { SITE_INFO } from "@/components/landing/landing-chrome";
 import { getLanding, LANDING_URLS } from "@/lib/landing-data";
 import { getPatientReviews } from "@/lib/reviews";
 
-export const dynamic = "force-dynamic";
+/* ISR با stale-while-revalidate — TTFB ~۱.۳s → کش؛ ویرایش ادمین ≤۲ دقیقه.
+   شل بیلدتایم با clean-swap دیپلوی + warm-up در step تأیید حذف می‌شود. */
+export const revalidate = 120;
 
 export async function generateMetadata(): Promise<Metadata> {
   const data = await getLanding("surgery-care");

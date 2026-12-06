@@ -8,7 +8,9 @@ import { SITE } from "@/lib/data";
 import { tehranToday, localIsoDay } from "@/lib/jalali";
 import { videosForPage } from "@/lib/videos";
 
-export const dynamic = "force-dynamic";
+/* ISR با stale-while-revalidate — TTFB ~۱.۳s → کش؛ ویرایش ادمین ≤۲ دقیقه.
+   شل بیلدتایم با clean-swap دیپلوی + warm-up در step تأیید حذف می‌شود. */
+export const revalidate = 120;
 
 export async function generateMetadata(): Promise<Metadata> {
   const data = await getLanding("best-jaw-surgeon-tehran");

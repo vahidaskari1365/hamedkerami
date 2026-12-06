@@ -126,6 +126,14 @@ jobs:
           done
           echo "live=$LIVE pushed=${GITHUB_SHA:0:7}"
           [ "$LIVE" = "${GITHUB_SHA:0:7}" ] || { echo "::error::نسخهٔ زنده با پوش یکی نیست — آپلود/اکسترکت واقعاً ننشسته است"; exit 1; }
+          # گرم‌کردن ISR: درخواست به هوم و لندینگ‌ها تولید پس‌زمینه‌ای را رها
+          # می‌کند تا شل بیلدتایم (دیتابیس خالی رانر) زود با نسخهٔ واقعی
+          # دیتابیس جایگزین شود — خطای شبکه مانع دیپلوی نیست
+          for p in "" jaw-surgery chin-surgery dental-implant implant-pasdaran surgery-care best-jaw-surgeon-tehran; do
+            curl -sf --max-time 45 "https://${{ env.SITE_HOST }}/${p}" > /dev/null || true
+            sleep 2
+          done
+          echo "ISR warm-up: هوم + ۶ لندینگ درخواست شد"
 
       # کانفیگ SDK هوش مصنوعی برای ایجنت‌های بلاگ روزانه — بدون این فایل
       # ZAI.create() روی سرور خطا می‌دهد و مقاله‌ی روزانه هرگز منتشر نمی‌شود.
