@@ -1,13 +1,18 @@
 name: Republish content upgrades
 
-# بازنشر مانیفست content-upgrades پس از شکست مرحلهٔ دیپلوی —
-# تریگر: تغییر مانیفست یا dispatch دستی؛ پس از حذف مانیفست no-op می‌شود
+# بازنشر مانیفست content-upgrades + ثبت گزارش در برنچ run-log
+# تا نتیجهٔ واقعی هر slug (✔/✗ + دلیل) از سندباکس خوانده شود.
+# پس از حذف مانیفست، اجرا no-op می‌شود («manifest ارتقا موجود نیست»).
 on:
   workflow_dispatch:
   push:
     paths:
       - "content-upgrades/manifest.json"
       - "scripts/publish-upgrades.mjs"
+      - ".github/workflows/republish-upgrades.yml"
+
+permissions:
+  contents: write
 
 concurrency:
   group: republish-upgrades
@@ -23,8 +28,7 @@ jobs:
         with:
           node-version: 20
 
-      # دیپلوی هم‌پوش روی همین push در جریان است؛ publish به هر دو نسخهٔ
-      # سرور یکسان کار می‌کند (همان DB) — فقط ogMeta ترجیحاً بعد از سرویس
+      # دیپلوی هم‌پوش روی همین push در جریان است؛ صبر برای سرویس تازه
       - name: Wait for overlapping deploy
         run: sleep 150
 
@@ -33,9 +37,26 @@ jobs:
           SITE_URL: https://dr-kermani.com
           AGENT_SECRET: ${{ secrets.AGENT_SECRET }}
         run: |
-          node scripts/publish-upgrades.mjs || true
-          sleep 20
-          node scripts/publish-upgrades.mjs || true
+          if [ -n "$AGENT_SECRET" ]; then echo "AGENT_SECRET: SET"; else echo "AGENT_SECRET: MISSING"; fi
+          {
+            echo "=== run $(date -u +%FT%TZ) on $(git rev-parse --short HEAD) ==="
+            node scripts/publish-upgrades.mjs || true
+            echo "=== pass 2 ==="
+            sleep 20
+            node scripts/publish-upgrades.mjs || true
+            echo "=== IndexNow ==="
+            node scripts/indexnow-submit.mjs --updated || echo "IndexNow ping ناموفق — مانع نیست"
+          } 2>&1 | tee run-log.txt
 
-      - name: IndexNow for fresh URLs
-        run: node scripts/indexnow-submit.mjs --updated || echo "IndexNow ping ناموفق — مانع نیست"
+      - name: Purge LiteSpeed page cache
+        run: |
+          curl -s -o /dev/null -w "purge HTTP %{http_code}\n" --max-time 60 \
+            -H "Host: dr-kermani.com" "http://213.176.126.162/__cache-purge" || true
+
+      - name: Push run log to run-log branch
+        run: |
+          git config user.name "runlog-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add run-log.txt
+          git commit -m "run-log $(date -u +%FT%TZ)"
+          git push origin "HEAD:refs/heads/run-log" --force
