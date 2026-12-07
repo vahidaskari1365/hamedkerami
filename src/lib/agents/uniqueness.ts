@@ -21,7 +21,29 @@ function normalizeFa(s: string): string {
 
 /** شکستن مارک‌داون به جمله‌های نرمال‌شده؛ فقط جمله‌های معنادار (>= ۶ کلمه) برمی‌گردد */
 export function significantSentences(body: string): string[] {
+  /* خط‌های ساختاری که نباید در چک یکتایی سرِبدنه شرکت کنند:
+     ۱) تیتر جعبه‌ها/برچسب‌های بولدِ مستقل (مثل «اگر فقط ۳۰ ثانیه وقت دارید») —
+        عنصر UX ثابت سایت است و تکرارش بین مقاله‌ها مشروع است
+     ۲) ردیف‌های کتاب‌شناسی بخش «منابع» — استناد به مرجع نام‌دار واقعی
+        به‌طور طبیعی بین مقاله‌ها مشترک است (درس موج ارتقای ۱۸ مقاله:
+        ۱۴ ردیف به‌خاطر همین دو کلاس 422 خورد) */
+  const dropped = new Set<string>();
+  let inSources = false;
+  for (const line of body.split(/\n/)) {
+    if (/^#{1,6}\s+/.test(line)) {
+      inSources = /منابع/.test(line);
+      continue;
+    }
+    if (inSources && /^\s*(?:[-*•]|[۰-۹0-9]+[.)])\s*/.test(line)) {
+      dropped.add(line);
+      continue;
+    }
+    if (/^\s*\*\*[^*]+\*\*\s*:?\s*$/.test(line)) dropped.add(line);
+  }
   const plain = body
+    .split(/\n/)
+    .filter((line) => !dropped.has(line))
+    .join("\n")
     .replace(/^(#{1,6})\s+/gm, "") // هدینگ‌ها → متن ساده
     .replace(/^>\s?/gm, "") // بلاک‌کوت
     .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1") // لینک → متن لنگر

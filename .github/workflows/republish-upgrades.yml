@@ -28,9 +28,18 @@ jobs:
         with:
           node-version: 20
 
-      # دیپلوی هم‌پوش روی همین push در جریان است؛ صبر برای سرویس تازه
-      - name: Wait for overlapping deploy
-        run: sleep 150
+      # گیت یکتایی سمتِ سرور است — پچ uniqueness فقط پس از سرو شدن بیلدِ
+      # همین SHA فعال می‌شود؛ تا آن لحظه منتظر می‌مانیم (چک هر ۲۰ ثانیه،
+      # سقف ۱۰ دقیقه) وگرنه پابلیش با گیت قدیمی 422 می‌خورد
+      - name: Wait until HEAD build is live
+        run: |
+          for i in $(seq 1 30); do
+            LIVE=$(curl -s --max-time 30 https://dr-kermani.com/api/build-info | python3 -c 'import json,sys;print(json.load(sys.stdin).get("build",""))' || true)
+            echo "attempt $i → live: $LIVE / target: ${GITHUB_SHA::7}"
+            [ "$LIVE" = "${GITHUB_SHA::7}" ] && exit 0
+            sleep 20
+          done
+          echo "::warning::بیلد HEAD پس از ۱۰ دقیقه زنده نشد — ادامه با ریسک گیت قدیمی"
 
       - name: Apply content upgrades (pass 1 + retry)
         env:
@@ -45,7 +54,9 @@ jobs:
             sleep 20
             node scripts/publish-upgrades.mjs || true
             echo "=== IndexNow ==="
-            node scripts/indexnow-submit.mjs --updated || echo "IndexNow ping ناموفق — مانع نیست"
+            node scripts/indexnow-submit.mjs --updated || true
+            sleep 60
+            node scripts/indexnow-submit.mjs --updated || echo "IndexNow پس از تلاش مجدد ناموفق — ران روزانهٔ ۰۸:۰۰ تهران پوشش می‌دهد"
           } 2>&1 | tee run-log.txt
 
       - name: Purge LiteSpeed page cache
