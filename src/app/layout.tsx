@@ -185,6 +185,9 @@ async function JsonLd() {
     telephone: "+989382080270",
     description: SITE.metaDescription,
     medicalSpecialty: "OralAndMaxillofacialSurgery",
+    /* jobTitle — کوئری‌های سرِبدنهٔ فیلد («جراح فک و صورت»، «متخصص فک و صورت»،
+       «متخصص جراحی فک صورت») — سیگنال entity برای SERP و موتورهای پاسخ‌محور */
+    jobTitle: "جراح و متخصص جراحی فک و صورت",
     priceRange: "$$$",
     currenciesAccepted: "IRR",
     paymentAccepted: "Cash",
