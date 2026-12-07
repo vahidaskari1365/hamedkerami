@@ -1,0 +1,41 @@
+name: Republish content upgrades
+
+# بازنشر مانیفست content-upgrades پس از شکست مرحلهٔ دیپلوی —
+# تریگر: تغییر مانیفست یا dispatch دستی؛ پس از حذف مانیفست no-op می‌شود
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "content-upgrades/manifest.json"
+      - "scripts/publish-upgrades.mjs"
+
+concurrency:
+  group: republish-upgrades
+  cancel-in-progress: false
+
+jobs:
+  republish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # دیپلوی هم‌پوش روی همین push در جریان است؛ publish به هر دو نسخهٔ
+      # سرور یکسان کار می‌کند (همان DB) — فقط ogMeta ترجیحاً بعد از سرویس
+      - name: Wait for overlapping deploy
+        run: sleep 150
+
+      - name: Apply content upgrades (pass 1 + retry)
+        env:
+          SITE_URL: https://dr-kermani.com
+          AGENT_SECRET: ${{ secrets.AGENT_SECRET }}
+        run: |
+          node scripts/publish-upgrades.mjs || true
+          sleep 20
+          node scripts/publish-upgrades.mjs || true
+
+      - name: IndexNow for fresh URLs
+        run: node scripts/indexnow-submit.mjs --updated || echo "IndexNow ping ناموفق — مانع نیست"
