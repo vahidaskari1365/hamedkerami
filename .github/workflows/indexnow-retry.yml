@@ -10,6 +10,8 @@ name: IndexNow retry (Bing/Yandex self-healing)
 on:
   schedule:
     - cron: "30 4 * * *" # ۰۸:۰۰ تهران
+  push:
+    branches: [main] # هر پوش محتوا → ارسال فوری URLهای تازه
   workflow_dispatch:
 
 jobs:
@@ -22,16 +24,22 @@ jobs:
     steps:
       - name: Submit sitemap URLs to IndexNow
         run: |
-          # کلید جدید از پنل بینگ — با همین کلید ارسال کامل ۱۱۱ URL برگشت 202 Accepted داد
-          KEY=$(curl -s --max-time 30 "https://dr-kermani.com/a45bb99f393b45e9b26fd44e23bb561b.txt" | tr -d '[:space:]')
-          if [ -z "$KEY" ]; then echo "فایل کلید در دسترس نیست"; exit 0; fi
-          URLS=$(curl -s --max-time 60 "https://dr-kermani.com/sitemap.xml" \
+          # ارسال با هر دو کلید موجود روی سایت — کدام وریفای شود همان می‌پذیرد.
+          # تاریخچه: a45bb… از پنل بینگ بود و قبلاً 202 گرفت ولی کش وریفای بینگ
+          # به UserForbidded برگشت؛ 0ce6e… در وضعیت SiteVerificationNotCompleted
+          # (در انتظار وریفای) است. ارسال تکراری از سوی IndexNow نادیده گرفته می‌شود.
+          URLS=$(curl -s --retry 2 --max-time 60 "https://dr-kermani.com/sitemap.xml" \
             | grep -oE '<loc>[^<]+</loc>' | sed -e 's/<loc>//' -e 's#</loc>##' \
-            | jq -R . | jq -s . | jq -c '{host:"dr-kermani.com",key:env.KEY,keyLocation:"https://dr-kermani.com/\(env.KEY).txt",urlList:.}')
-          CODE=$(curl -s -o /tmp/resp.json -w "%{http_code}" --max-time 60 \
-            -H "Content-Type: application/json; charset=utf-8" \
-            -d "$URLS" "https://api.indexnow.org/indexnow" || echo "000")
-          echo "IndexNow → HTTP $CODE"
-          cat /tmp/resp.json 2>/dev/null || true
-          # 403 یعنی تأیید هنوز کامل نشده — خطا نیست، فردا دوباره
-          if [ "$CODE" = "200" ] || [ "$CODE" = "202" ]; then echo "✓ ارسال موفق"; else echo "در انتظار تأیید بینگ — تلاش بعدی فردا"; fi
+            | jq -R . | jq -s . | jq -c .)
+          for K in a45bb99f393b45e9b26fd44e23bb561b 0ce6e893dd2b8ef48d79fbf2d4d80523; do
+            FILE=$(curl -s -o /dev/null -w "%{http_code}" --max-time 30 "https://dr-kermani.com/$K.txt")
+            if [ "$FILE" != "200" ]; then echo "کلید $K: فایل کلید در دسترس نیست (HTTP $FILE) — رد"; continue; fi
+            PAYLOAD=$(echo "$URLS" | jq -c --arg k "$K" '{host:"dr-kermani.com",key:$k,keyLocation:"https://dr-kermani.com/\($k).txt",urlList:.}')
+            CODE=$(curl -s -o /tmp/resp.json -w "%{http_code}" --max-time 60 \
+              -H "Content-Type: application/json; charset=utf-8" \
+              -d "$PAYLOAD" "https://api.indexnow.org/indexnow" || echo "000")
+            echo "کلید $K → HTTP $CODE: $(head -c 120 /tmp/resp.json 2>/dev/null)"
+            if [ "$CODE" = "200" ] || [ "$CODE" = "202" ]; then echo "✓ ارسال با کلید $K موفق"; fi
+            sleep 5
+          done
+          # 403 یعنی تأیید هنوز کامل نشده — خطا نیست، تلاش بعدی پوش/روز بعد
