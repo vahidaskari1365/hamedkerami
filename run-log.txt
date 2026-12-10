@@ -1,0 +1,10 @@
+=== run 2026-12-10T06:52:15Z on 9e723b4 ===
+manifest ارتقا موجود نیست — کاری انجام نشد
+=== pass 2 ===
+manifest ارتقا موجود نیست — کاری انجام نشد
+=== IndexNow ===
+IndexNow → 28 URL | HTTP 403 Forbidden
+❌ پاسخ: {"errorCode":"UserForbiddedToAccessSite","message":"User is unauthorized to access the site. Please verify the site using the key and try again","details":null}
+IndexNow → 28 URL | HTTP 403 Forbidden
+❌ پاسخ: {"errorCode":"UserForbiddedToAccessSite","message":"User is unauthorized to access the site. Please verify the site using the key and try again","details":null}
+IndexNow پس از تلاش مجدد ناموفق — ران روزانهٔ ۰۸:۰۰ تهران پوشش می‌دهد
