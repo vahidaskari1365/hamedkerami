@@ -1,0 +1,57 @@
+name: GSC Fetch (dispatch خودکار دادهٔ سرچ کنسول با سرویس‌اکانت)
+
+# دو بار در هفته یکشنبه و چهارشنبه ۰۷:۲۰ تهران (۰۳:۵۰ UTC) پنجرهٔ ۷روزهٔ
+# دادهٔ Search Analytics را با سرویس‌اکانت می‌کشد و در data/gsc/latest/
+# با همان فرمت اکسپورت رسمی ذخیره می‌کند → اسکریپت‌های تحلیل (gsc-analysis)
+# بدون اکسپورت دستی کار می‌کنند.
+# پیش‌نیاز (یک‌بار توسط کاربر):
+#  ۱) کلید JSON سرویس‌اکانت در secret با نام GSC_SERVICE_ACCOUNT_JSON
+#  ۲) ایمیل سرویس‌اکانت به‌عنوان کاربر در GSC اضافه شده باشد (اجازهٔ Restricted کافی است)
+#  ۳) اگر پراپرتی URL-prefix است، variable با نام GSC_SITE_URL = https://dr-kermani.com/
+# مستندات کامل: docs/seo/seo-automation.md
+
+on:
+  schedule:
+    - cron: "50 3 * * 0,3" # یکشنبه و چهارشنبه ۰۷:۲۰ تهران
+  workflow_dispatch: # اجرای دستی برای تست
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gsc-fetch
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Fetch Search Console data
+        id: fetch
+        continue-on-error: true # شکست GSC نباید کار دیگری را بنداند؛ در لاگ دیده می‌شود
+        env:
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+          GSC_SITE_URL: ${{ vars.GSC_SITE_URL }}
+        run: bun scripts/gsc-fetch.ts
+
+      - name: Commit data
+        if: ${{ hashFiles('data/gsc/latest/*.csv') != '' }}
+        run: |
+          git config user.name "gsc-bot"
+          git config user.email "gsc-bot@users.noreply.github.com"
+          git add data/gsc/latest
+          if git diff --cached --quiet; then
+            echo "داده تغییری نکرده — کامیت لازم نیست"
+          else
+            git commit -m "DATA: GSC fetch خودکار [skip ci]"
+            git push
+          fi

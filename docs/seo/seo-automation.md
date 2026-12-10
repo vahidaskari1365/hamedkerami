@@ -10,13 +10,32 @@
 | `indexnow-retry.yml` | ۰۸:۰۰ تهران روزانه + تریگر push | ارسال IndexNow با هر دو کلید (a45bb / 0ce6e) — هرکدام وریفای شد پذیرفته می‌شود |
 | `deploy.yml` | روی هر push به main | بیلد و دیپلوی به IranServer |
 | `republish-upgrades.yml` | روی تغییر `content-upgrades/manifest.json` | پابلیش موج ارتقای مقالات با گیت QC + یکتایی + IndexNow + purge + run-log |
+| `gsc-fetch.yml` | **یکشنبه و چهارشنبه ۰۷:۲۰ تهران** (cron `50 3 * * 0,3`) + اجرای دستی | کشیدن پنجرهٔ ۷روزهٔ Search Analytics با سرویس‌اکانت → `data/gsc/latest/` با فرمت اکسپورت رسمی (Chart/Queries/Pages/Devices.csv + manifest) — تحلیل تکرارپذیر بدون اکسپورت دستی؛ کامیت داده با `[skip ci]` |
+
+## ستاپ سرویس‌اکانت GSC — یک‌بار، دست کاربر
+
+> بخش کد آماده است (`scripts/gsc-fetch.ts` بدون وابستگی + `gsc-fetch.yml`). این چک‌لیست فقط یک‌بار انجام می‌شود و بعدش dispatch کاملاً خودکار است:
+
+1. **پراپرتی را شناسایی کنید:** در GSC ببینید پراپرتی نوعش Domain است (`sc-domain:dr-kermani.com` بالا می‌آید) یا URL-prefix (`https://dr-kermani.com/`). اگر URL-prefix است، در ریپو یک variable بسازید: Settings → Variables → New → نام `GSC_SITE_URL` مقدار `https://dr-kermani.com/`.
+2. **پروژهٔ GCP:** [console.cloud.google.com](https://console.cloud.google.com) → بالای صفحه پروژه را بسازید یا انتخاب کنید (مثلاً `dr-kermani-seo`).
+3. **فعال‌کردن API:** منوی APIs & Services → Library → جستجوی «Google Search Console API» → Enable.
+4. **ساخت سرویس‌اکانت:** APIs & Services → Credentials → Create Credentials → Service account → نام `gsc-fetch` → Create/Done (نقش لازم ندارد، پیش‌فرض بماند).
+5. **ساخت کلید:** روی سرویس‌اکانت → تب Keys → Add key → Create new key → **JSON** → فایل دانلود‌شده را باز کنید و کل محتوایش را کپی کنید (ایمیلش به شکل `gsc-fetch@PROJECT.iam.gserviceaccount.com` است).
+6. **اجازهٔ خواندن در GSC:** سرچ کنسول → تنظیمات (Settings) → کاربران و مجوزها (Users and permissions) → Add user → همان ایمیل سرویس‌اکانت → سطح **Restricted** (کافی است؛ Full لازم نیست) → Add.
+7. **ذخیرهٔ کلید در گیت‌هاب (فقط secret، هرگز داخل ریپو):** Settings → Secrets and variables → Actions → New repository secret → نام `GSC_SERVICE_ACCOUNT_JSON` → مقدار: کل محتوای فایل JSON.
+8. **تست:** تب Actions → ورک‌فلو «GSC Fetch» → Run workflow → در لاگ باید `✅ داده ذخیره شد در data/gsc/latest/` ببینید و کامیت `DATA: GSC fetch خودکار` روی main بیاید.
+9. از این لحظه هر یکشنبه/چهارشنبه دادهٔ تازه می‌آید؛ تحلیل با `python3 scripts/gsc-analysis-*.py` (مسیر خواندن به `data/gsc/latest/` تغییر می‌کند در ران بعدی) یا هر اکسپورت دستی بعدی.
+
+- اگر لاگ `HTTP 403` داد: یا مرحلهٔ ۶ هنوز انجام/پراپاگیت نشده (چند دقیقه صبر و ران دوباره) یا `GSC_SITE_URL` با نوع پراپرتی نمی‌خواند.
+- امنیت: کلید JSON فقط در secret زندگی می‌کند؛ اگر جایی لو رفت، در GCP → همان سرویس‌اکانت → Keys → کلید را Delete و کلید جدید بسازید (کلیدهای سرویس‌اکانت تاریخ انضا ندارند تا وقتی حذف نشوند).
+
 
 ## لایهٔ دوم — روتین سئوی ایجنت (کرون‌جاب ۵۶۹۵۳۵)
 
 - **زمان: هر روز ۰۷:۰۰ تهران (`0 0 7 * * ?` tz Asia/Tehran)**
 - ترتیب کار: سینک ریپو → چک زنده (h1 تک، sitemap بدون xhtml، robots) → `bun scripts/qa-articles.ts` (صفر خطا) → وضعیت IndexNow → ادامهٔ موج ارتقای مقالات به استاندارد ۱۰بندی (۳ اسلاگ در هر ران، مسیر مانیفست + run-log + راستی‌آزمایی زنده) → پایش آپدیت‌های گوگل → ثبت در worklog → کامیت LOG
 - قواعد حاکم: بدون دستکاری quick-fix در بازهٔ رول‌اوت کور آپدیت دسامبر؛ هیچ محتوا بدون گیت QC منتشر نشود؛ ارقام واقعی مقالات حفظ؛ جمله‌های تازه برای گیت یکتایی
-- نیازمند کاربر (در انتهای هر ران گزارش می‌شود): سرویس‌اکانت GSC (برای dispatch گوگل و کشیدن کوئری)، تصمیم CDN برای stall خزش، اعداد تاییدشده از دکتر
+- نیازمند کاربر (در انتهای هر ران گزارش می‌شود): تصمیم CDN برای stall خزش، اعداد تاییدشده از دکتر — سرویس‌اکانت GSC از فهرست باز حذف شد: چک‌لیست بخش «ستاپ سرویس‌اکانت GSC» بالا (بعد از انجام، dispatch خودکار است).
 
 ## معیار «صفحهٔ اول برای تمام کلمات» — مسیر واقع‌بینانه
 

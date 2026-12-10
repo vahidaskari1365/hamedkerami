@@ -937,3 +937,12 @@ Work Log:
 - **روند سه اکسپورت:** ۱۶ نوامبر → ۳۵ صفحه/۶۶ کلیک؛ ۵ دسامبر → ۴۰/۱۰۸؛ ۱۰ دسامبر → **۵۱/۱۲۳ (+۴۵٪ صفحه، +۱۱۷٪ ایمی)**
 - تحویل: **گزارش docx فارسی RTL ۹ صفحه‌ای** (کاور R1+MC-1، فهرست field-based، ۶ جدول RTL، ۳ نمودار matplotlib فارسی reshape‌شده) در `download/تحلیل-سئو-و-ایندکس-GSC-2026-12-10.docx` + PDF هم‌نام؛ postcheck صفر خطا؛ چک بصری ۹/۹ صفحه
 - اسکریپت‌های ذخیره‌شده: `scripts/gsc-analysis-2026-12-10.py` (تکرارپذیر با هر اکسپورت جدید)، `scripts/gsc-charts-2026-12-10.py`، `scripts/gsc-report-2026-12-10.js`، `scripts/patch-footers.py`
+
+## 2026-12-10 (ب) — ستاپ dispatch خودکار GSC: سرویس‌اکانت (بخش کد آماده، چک‌لیست دستی کاربر در seo-automation.md)
+
+- **`scripts/gsc-fetch.ts`** (بدون وابستگی npm): JWT RS256 با node:crypto → OAuth2 → `searchAnalytics/query` با ۴ dimension (date/query/page/device) → خروجی `data/gsc/latest/` **عیناً با فرمت اکسپورت رسمی** (Chart/Queries/Pages/Devices.csv + manifest.json) تا اسکریپت‌های تحلیل بدون تغییر بخوانند؛ پنجرهٔ ۷روزه با LAG=3 روز؛ پیام خطای فارسی برای 403 (اجازهٔ GSC / ناهم‌خوانی GSC_SITE_URL)
+- **`.github/workflows/gsc-fetch.yml`**: یکشنبه و چهارشنبه ۰۷:۲۰ تهران + workflow_dispatch؛ step با continue-on-error (شکست GSC چیزی را نمی‌بندد)؛ کامیت داده با `[skip ci]` تا دیپلوی بی‌دلیل نشود
+- **تست محلی:** بدون env → خطای شفاف exit 1 ✓؛ کلید RSA الکی → رسید به توکن‌اندپوینت گوگل و خطای کنترل‌شدهٔ `invalid_grant` ✓ (امضا و ساختار درخواست تأیید)
+- **`docs/seo/seo-automation.md`**: ردیف لایهٔ اول + سکشن کامل چک‌لیست ۹مرحله‌ای دستی کاربر (پراپرتی sc-domain vs URL-prefix، فعال‌سازی API، ساخت کلید، افزودن به GSC با Restricted، secret نام GSC_SERVICE_ACCOUNT_JSON، تست Run workflow، نکتهٔ امنیتی چرخش کلید)
+- سرویس‌اکانت از فهرست «نیازمند کاربر» لایهٔ دوم خارج شد — پس از ستاپ کاربر، dispatch کاملاً خودکار است
+
