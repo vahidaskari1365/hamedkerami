@@ -1,0 +1,9 @@
+{
+  "_comment": "موج ۴ — بیمه جراحی فک + دندان عقل ۱۴۰۵ + درد بعد از جراحی؛ استاندارد ۱۰بندی (۲۰۲۶-۱۲-۱۰)",
+  "pool": [],
+  "static": [
+    "jaw-surgery-insurance",
+    "wisdom-tooth-surgery-cost-1405",
+    "jaw-surgery-pain"
+  ]
+}

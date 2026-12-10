@@ -419,6 +419,7 @@ export function AppointmentClient() {
               <Label htmlFor="appt-name">نام و نام خانوادگی *</Label>
               <Input
                 id="appt-name"
+                aria-label="نام و نام خانوادگی"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 maxLength={120}
@@ -432,6 +433,7 @@ export function AppointmentClient() {
               <Label htmlFor="appt-phone">شماره موبایل *</Label>
               <Input
                 id="appt-phone"
+                aria-label="شماره موبایل برای تماس درباره نوبت"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 inputMode="tel"
@@ -447,6 +449,7 @@ export function AppointmentClient() {
               <Label htmlFor="appt-note">توضیح (اختیاری)</Label>
               <textarea
                 id="appt-note"
+                aria-label="توضیح دلخواه برای مطب"
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
                 maxLength={1500}
