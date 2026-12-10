@@ -34,6 +34,7 @@ const PILLARS = [
      ۱۴۰۵ با curl زنده (HTTP 200) تأیید شدند. بعد از هر موج انتشار انبوه
      (کرن روزانه) اسلاگ‌های تازه را به این فهرست اضافه کن. */
 const DB_PUBLISHED_SLUGS: string[] = [
+  "3d-jaw-surgery-simulation",
   "all-on-4-implants-guide", "best-implant-brands", "bimax-surgery-cost-1405",
   "blepharoplasty-cost-1405", "bruxism-night-guard", "bsso-lower-jaw-surgery",
   "chin-genderization", "dental-implant-complications", "dental-implant-cost-1405",
