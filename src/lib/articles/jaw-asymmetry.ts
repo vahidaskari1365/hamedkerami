@@ -2,7 +2,7 @@ import type { BlogArticleSeed } from "./types";
 
 export const ARTICLE_ASYMMETRY: BlogArticleSeed = {
   slug: "jaw-asymmetry",
-  title: "فک کج چیست؟ خودآزمایی آینه در ۴ قدم و اصلاح با جراحی ارتوگناتیک",
+  title: "فک کج چیست؟ خودآزمایی آینه و جراحی ارتوگناتیک",
   excerpt:
     "فک کج را با خودآزمایی آینه در ۴ قدم ارزیابی کنید؛ مرز ارتودنسی و جراحی ارتوگناتیک، شبیه‌سازی دیجیتال نتیجه و برنامه درمان اختصاصی فلوشیپ کرانیوفاسیال.",
   cover: "/images/blog/3d-jaw-asymmetry.jpg",
