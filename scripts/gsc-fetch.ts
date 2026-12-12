@@ -128,7 +128,14 @@ async function main() {
   }
   try {
     const r2 = await fetch(`${API}/sites`, { headers: { authorization: `Bearer ${token}` } });
-    console.log(`DIAG searchconsole sites: HTTP ${r2.status} — ${(await r2.text()).slice(0, 700)}`);
+    const t2 = await r2.text();
+    let summary = t2.slice(0, 120);
+    try {
+      const j = JSON.parse(t2);
+      const entries = (j.siteEntry ?? []).map((s: any) => `${s.siteUrl} => ${s.permissionLevel}`);
+      summary = `count=${entries.length} [${entries.join(" | ")}]`;
+    } catch { /* بدنه غیر JSON بود — نسخه خام */ }
+    console.log(`DIAG searchconsole sites: HTTP ${r2.status} — ${summary}`);
   } catch (e) {
     console.log(`DIAG searchconsole sites failed: ${e instanceof Error ? e.message : e}`);
   }
