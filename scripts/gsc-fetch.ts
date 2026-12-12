@@ -45,13 +45,13 @@ function toCsv(header: string, rows: any[], dimIndex: number): string {
   return lines.join("\n") + "\n";
 }
 
-async function getAccessToken(keyJson: { client_email: string; private_key: string }): Promise<string> {
+async function getAccessToken(keyJson: { client_email: string; private_key: string }, scope: string): Promise<string> {
   const now = Math.floor(Date.now() / 1000);
   const b64url = (s: string) => Buffer.from(s).toString("base64url");
   const header = b64url(JSON.stringify({ alg: "RS256", typ: "JWT" }));
   const claim = b64url(JSON.stringify({
     iss: keyJson.client_email,
-    scope: SCOPE,
+    scope,
     aud: TOKEN_URL,
     exp: now + 3600,
     iat: now,
@@ -114,7 +114,25 @@ async function main() {
   const startDate = isoDate(LAG_DAYS + WINDOW_DAYS - 1);
   console.log(`GSC fetch: site=${SITE} window=${startDate}..${endDate}`);
 
-  const token = await getAccessToken(keyJson);
+  const token = await getAccessToken(keyJson, SCOPE);
+
+  // --- DIAG: دید سرویس‌اکانت از دسترسی‌هایش (موقت — برای رفع 403) ---
+  try {
+    const svToken = await getAccessToken(keyJson, "https://www.googleapis.com/auth/siteverification");
+    const r1 = await fetch("https://www.googleapis.com/siteVerification/v1/webResources", {
+      headers: { authorization: `Bearer ${svToken}` },
+    });
+    console.log(`DIAG siteVerification: HTTP ${r1.status} — ${(await r1.text()).slice(0, 700)}`);
+  } catch (e) {
+    console.log(`DIAG siteVerification failed: ${e instanceof Error ? e.message : e}`);
+  }
+  try {
+    const r2 = await fetch(`${API}/sites`, { headers: { authorization: `Bearer ${token}` } });
+    console.log(`DIAG searchconsole sites: HTTP ${r2.status} — ${(await r2.text()).slice(0, 700)}`);
+  } catch (e) {
+    console.log(`DIAG searchconsole sites failed: ${e instanceof Error ? e.message : e}`);
+  }
+  // --- پایان DIAG ---
   const base = { startDate, endDate, rowLimit: 250 };
 
   const chart = await queryGsc(token, { ...base, dimensions: ["date"] });
