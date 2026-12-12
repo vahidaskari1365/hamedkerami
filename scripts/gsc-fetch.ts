@@ -119,10 +119,17 @@ async function main() {
   // --- DIAG: دید سرویس‌اکانت از دسترسی‌هایش (موقت — برای رفع 403) ---
   try {
     const svToken = await getAccessToken(keyJson, "https://www.googleapis.com/auth/siteverification");
-    const r1 = await fetch("https://www.googleapis.com/siteVerification/v1/webResources", {
+    const r1 = await fetch("https://www.googleapis.com/siteVerification/v1/webResource", {
       headers: { authorization: `Bearer ${svToken}` },
     });
-    console.log(`DIAG siteVerification: HTTP ${r1.status} — ${(await r1.text()).slice(0, 700)}`);
+    const t1 = await r1.text();
+    let s1 = t1.slice(0, 120);
+    try {
+      const j1 = JSON.parse(t1);
+      const items = (j1.items ?? []).map((w: any) => `${w.site?.type}:${w.site?.identifier} => ${(w.permissions ?? []).map((p: any) => p.permissionLevel).join("+")}`);
+      s1 = `count=${items.length} [${items.join(" | ")}]`;
+    } catch { /* غیر JSON */ }
+    console.log(`DIAG siteVerification: HTTP ${r1.status} — ${s1}`);
   } catch (e) {
     console.log(`DIAG siteVerification failed: ${e instanceof Error ? e.message : e}`);
   }
