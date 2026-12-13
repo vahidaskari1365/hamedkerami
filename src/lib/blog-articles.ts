@@ -13,6 +13,7 @@
    هنگام fallback و ترتیب seed اولیه)
    ============================================================ */
 
+import { ARTICLE_PATIENT_JOURNEY } from "./articles/jaw-surgery-patient-journey";
 import { ARTICLE_FACIAL_CONTOURING } from "./articles/facial-contouring";
 import { ARTICLE_VLINE } from "./articles/v-line-jaw-reduction";
 import { ARTICLE_JAW_BOTOX } from "./articles/jaw-botox-masseter";
@@ -36,6 +37,7 @@ import type { BlogArticleSeed } from "./articles/types";
 export type { BlogArticleSeed } from "./articles/types";
 
 export const BLOG_ARTICLES: BlogArticleSeed[] = [
+  ARTICLE_PATIENT_JOURNEY,
   ARTICLE_FACIAL_CONTOURING,
   ARTICLE_VLINE,
   ARTICLE_JAW_BOTOX,
