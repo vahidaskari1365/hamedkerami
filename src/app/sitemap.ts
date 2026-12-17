@@ -3,6 +3,7 @@ import { getPublishedPosts } from "@/lib/blog-posts";
 import { jalaliDisplayToIso } from "@/lib/jalali";
 import { EN_ARTICLES } from "@/lib/en-articles";
 import { SITE } from "@/lib/data";
+import { BLOG_TOPICS, topicHref } from "@/lib/blog-topics";
 
 export const dynamic = "force-dynamic";
 
@@ -35,11 +36,38 @@ function toDay(value: unknown): string | null {
 
 const FALLBACK_DAY = "2026-10-01";
 
+/* lastmod واقعی صفحات ثابت = تاریخ آخرین تغییر معنادار محتوای هر صفحه
+   (از تاریخچهٔ گیت/دفترچهٔ کار). تاریخ «لحظهٔ درخواست» به‌جای lastmod
+   سیگنال نامعتبری است و گوگل آن را نادیده می‌گیرد؛ این نقشه را همراه
+   هر تغییر واقعی صفحه به‌روز کنید. */
+const PAGE_LASTMOD: Record<string, string> = {
+  "/": "2026-12-06",
+  "/jaw-surgery": "2026-12-06",
+  "/surgery-care": "2026-12-06",
+  "/chin-surgery": "2026-12-06",
+  "/dental-implant": "2026-12-06",
+  "/implant-pasdaran": "2026-12-06",
+  "/best-jaw-surgeon-tehran": "2026-12-12",
+  "/about": "2026-11-03",
+  "/services": "2026-11-03",
+  "/costs": "2026-12-06",
+  "/gallery": "2026-11-17",
+  "/blog": "2026-12-17",
+  "/appointment": "2026-11-17",
+  "/privacy": "2026-10-20",
+  "/contact": "2026-11-03",
+  "/en": "2026-10-22",
+  "/en/about": "2026-11-03",
+  "/en/services": "2026-11-03",
+  "/en/jaw-surgery-in-iran": "2026-11-16",
+  "/en/costs": "2026-10-26",
+  "/en/blog": "2026-10-28",
+  "/en/contact": "2026-11-03",
+};
+const dayOf = (path: string): Date => new Date(`${PAGE_LASTMOD[path] ?? "2026-12-01"}T00:00:00.000Z`);
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = SITE.url;
-
-  /* ---------- لحظه تولید سایت‌مپ — برای همه صفحات اصلی ---------- */
-  const now = new Date();
 
   /* ---------- مقاله‌ها: lastmod = تاریخ تحریری واقعی هر مقاله ---------- */
   let blog: MetadataRoute.Sitemap = [];
@@ -71,36 +99,44 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     /* دیتابیس در دسترس نیست — صفحات اصلی همچنان سرو می‌شوند */
   }
 
-  /* ---------- صفحات اصلی فارسی ---------- */
+  /* ---------- صفحات اصلی فارسی (lastmod واقعی هر صفحه) ---------- */
   const main: MetadataRoute.Sitemap = [
-    { url: base, lastModified: now, changeFrequency: "weekly", priority: 1 },
-    { url: `${base}/jaw-surgery`, lastModified: now, changeFrequency: "weekly", priority: 0.95 },
-    { url: `${base}/surgery-care`, lastModified: now, changeFrequency: "weekly", priority: 0.95 },
-    { url: `${base}/chin-surgery`, lastModified: now, changeFrequency: "weekly", priority: 0.95 },
-    { url: `${base}/dental-implant`, lastModified: now, changeFrequency: "weekly", priority: 0.95 },
-    { url: `${base}/implant-pasdaran`, lastModified: now, changeFrequency: "weekly", priority: 0.95 },
-    { url: `${base}/best-jaw-surgeon-tehran`, lastModified: now, changeFrequency: "weekly", priority: 0.95 },
-    { url: `${base}/about`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${base}/services`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${base}/costs`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${base}/gallery`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${base}/blog`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
-    { url: `${base}/appointment`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${base}/privacy`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
-    { url: `${base}/contact`, lastModified: now, changeFrequency: "yearly", priority: 0.9 },
+    { url: base, lastModified: dayOf("/"), changeFrequency: "weekly", priority: 1 },
+    { url: `${base}/jaw-surgery`, lastModified: dayOf("/jaw-surgery"), changeFrequency: "weekly", priority: 0.95 },
+    { url: `${base}/surgery-care`, lastModified: dayOf("/surgery-care"), changeFrequency: "weekly", priority: 0.95 },
+    { url: `${base}/chin-surgery`, lastModified: dayOf("/chin-surgery"), changeFrequency: "weekly", priority: 0.95 },
+    { url: `${base}/dental-implant`, lastModified: dayOf("/dental-implant"), changeFrequency: "weekly", priority: 0.95 },
+    { url: `${base}/implant-pasdaran`, lastModified: dayOf("/implant-pasdaran"), changeFrequency: "weekly", priority: 0.95 },
+    { url: `${base}/best-jaw-surgeon-tehran`, lastModified: dayOf("/best-jaw-surgeon-tehran"), changeFrequency: "weekly", priority: 0.95 },
+    { url: `${base}/about`, lastModified: dayOf("/about"), changeFrequency: "monthly", priority: 0.8 },
+    { url: `${base}/services`, lastModified: dayOf("/services"), changeFrequency: "monthly", priority: 0.9 },
+    { url: `${base}/costs`, lastModified: dayOf("/costs"), changeFrequency: "monthly", priority: 0.9 },
+    { url: `${base}/gallery`, lastModified: dayOf("/gallery"), changeFrequency: "weekly", priority: 0.8 },
+    /* فهرست وبلاگ با انتشار هر مقاله تازه عوض می‌شود */
+    {
+      url: `${base}/blog`,
+      lastModified: blog.length
+        ? new Date(Math.max(...blog.map((b) => (b.lastModified as Date).getTime())))
+        : dayOf("/blog"),
+      changeFrequency: "daily",
+      priority: 0.9,
+    },
+    { url: `${base}/appointment`, lastModified: dayOf("/appointment"), changeFrequency: "monthly", priority: 0.9 },
+    { url: `${base}/privacy`, lastModified: dayOf("/privacy"), changeFrequency: "yearly", priority: 0.3 },
+    { url: `${base}/contact`, lastModified: dayOf("/contact"), changeFrequency: "yearly", priority: 0.9 },
   ];
 
   /* ---------- نسخه انگلیسی (/en) — به‌صورت URL مستقل ----------
      لندینگ jaw-surgery-in-iran معادل فارسی ندارد؛ فقط en.
      قالب متنی مثل بقیه: loc/lastmod/changefreq/priority. */
   const en: MetadataRoute.Sitemap = [
-    { url: `${base}/en`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${base}/en/about`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${base}/en/services`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${base}/en/jaw-surgery-in-iran`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${base}/en/costs`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${base}/en/blog`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${base}/en/contact`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${base}/en`, lastModified: dayOf("/en"), changeFrequency: "weekly", priority: 0.9 },
+    { url: `${base}/en/about`, lastModified: dayOf("/en/about"), changeFrequency: "monthly", priority: 0.7 },
+    { url: `${base}/en/services`, lastModified: dayOf("/en/services"), changeFrequency: "monthly", priority: 0.7 },
+    { url: `${base}/en/jaw-surgery-in-iran`, lastModified: dayOf("/en/jaw-surgery-in-iran"), changeFrequency: "monthly", priority: 0.9 },
+    { url: `${base}/en/costs`, lastModified: dayOf("/en/costs"), changeFrequency: "monthly", priority: 0.9 },
+    { url: `${base}/en/blog`, lastModified: dayOf("/en/blog"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${base}/en/contact`, lastModified: dayOf("/en/contact"), changeFrequency: "monthly", priority: 0.7 },
   ];
 
   /* ---------- مقاله‌های EN توریسم پزشکی (فاز ۸ — en-articles.ts) ---------- */
@@ -111,5 +147,30 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
-  return [...main, ...en, ...enGuides, ...blog];
+  /* ---------- هاب‌های موضوعی وبلاگ (/blog/topics/*) ----------
+     lastmod هر هاب = تازه‌ترین به‌روزرسانی مقاله‌های همان هاب */
+  const blogDay = new Map<string, number>();
+  for (const b of blog) {
+    const slug = b.url.split("/blog/")[1];
+    if (slug) blogDay.set(slug, (b.lastModified as Date).getTime());
+  }
+  const latest = (arr: string[]): Date => {
+    const ts = arr.map((s) => blogDay.get(s) ?? 0).filter((n) => n > 0);
+    return ts.length ? new Date(Math.max(...ts)) : dayOf("/blog");
+  };
+  const topicLastmods = BLOG_TOPICS.map((t) => latest(t.slugs));
+  const topicsIndexLastmod = topicLastmods.length
+    ? new Date(Math.max(...topicLastmods.map((d) => d.getTime())))
+    : dayOf("/blog");
+  const topics: MetadataRoute.Sitemap = [
+    { url: `${base}/blog/topics`, lastModified: topicsIndexLastmod, changeFrequency: "weekly", priority: 0.75 },
+    ...BLOG_TOPICS.map((t, i) => ({
+      url: `${base}${topicHref(t.slug)}`,
+      lastModified: topicLastmods[i],
+      changeFrequency: "weekly" as const,
+      priority: 0.75,
+    })),
+  ];
+
+  return [...main, ...topics, ...en, ...enGuides, ...blog];
 }

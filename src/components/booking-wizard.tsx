@@ -1082,7 +1082,7 @@ export function BookingWizard() {
                                   <span
                                     className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
                                       active
-                                        ? "bg-teal text-white"
+                                        ? "bg-teal text-ink"
                                         : "bg-bone text-foreground/60"
                                     }`}
                                   >
@@ -1186,7 +1186,7 @@ export function BookingWizard() {
                       <span
                         className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
                           paymentMethod === "clinic"
-                            ? "bg-teal text-white"
+                            ? "bg-teal text-ink"
                             : "bg-bone text-foreground/60"
                         }`}
                       >

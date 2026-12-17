@@ -15,7 +15,7 @@ export default function NotFound() {
       <nav className="mt-8 flex flex-wrap items-center justify-center gap-3" aria-label="لینک های اصلی">
         <Link
           href="/"
-          className="rounded-full bg-teal px-6 py-3 text-xs font-bold text-white transition hover:bg-teal-2"
+          className="rounded-full bg-teal px-6 py-3 text-xs font-bold text-ink transition hover:bg-teal-2"
         >
           صفحه اصلی
         </Link>

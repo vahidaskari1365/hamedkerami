@@ -109,21 +109,18 @@ export function LineReveal({
   startDelay?: number;
 }) {
   return (
+    /* LCP: انیمیشن با CSS keyframes (نه initial پنهانِ framer-motion) تا H1 در
+       اولین رنگ‌آمیزی HTML سروری دیده شود و برای ظاهر شدن به هیدریشن JS
+       وابسته نباشد — متن از فریم اول مرئی است و فقط جابه‌جایی ملایم دارد. */
     <span className={className}>
       {lines.map((line, i) => (
         <span key={i} className="block overflow-hidden py-[0.12em]">
-          <motion.span
-            className={`block ${lineClassName ?? ""}`}
-            initial={{ y: "110%", rotate: 2 }}
-            animate={{ y: 0, rotate: 0 }}
-            transition={{
-              duration: 1.05,
-              delay: startDelay + i * 0.14,
-              ease: [0.22, 1, 0.36, 1],
-            }}
+          <span
+            className={`line-reveal block ${lineClassName ?? ""}`}
+            style={{ animationDelay: `${startDelay + i * 0.14}s` }}
           >
             {line}
-          </motion.span>
+          </span>
         </span>
       ))}
     </span>

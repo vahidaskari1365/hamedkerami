@@ -979,3 +979,13 @@ Work Log:
 
 
 
+
+## 2026-12-17 (پنج) — تسک #1: هاب‌های موضوعی + اصلاحات فنی (شاخهٔ seo/task-1-hubs-technical)
+
+- **هاب‌های موضوعی وبلاگ (۱۰ خوشه، ۸۲ مقاله):** `src/lib/blog-topics.ts` + مسیرهای `/blog/topics` و `/blog/topics/[topic]` (CollectionPage/ItemList/BreadcrumbList، ISR 300) + چیپ موضوع در `/blog` + برچسب موضوع در هدر هر مقاله (لینک به هاب اصلی) + لینک متقابل هاب‌ها + صفحهٔ خدمت مکمل + ثبت در sitemap و llms.txt. مقالهٔ تازهٔ روزانه با `classifyTopic()` خودکار خوشه می‌گیرد.
+- **hreflang:** تگ برگشتی fa/en/x-default برای ۶ مقالهٔ فارسی دارای معادل EN (قبلاً نامتقارن بود و گوگل جفت را نادیده می‌گرفت).
+- **sitemap lastmod:** حذف lastmod لحظه‌ای برای ۲۲ آدرس اصلی/EN → `PAGE_LASTMOD` از تاریخچهٔ گیت؛ lastmod هاب‌ها = آخرین مقالهٔ هاب؛ `/blog` = آخرین مقاله.
+- **LCP:** `LineReveal` از initial پنهان framer-motion به CSS keyframes مرئی از فریم اول (H1 بدون وابستگی به JS) — احترام prefers-reduced-motion.
+- **پیلود:** حذف fetch همیشگی `/api/content` با no-store وقتی محتوای سروری موجود است.
+- **تم/کنتراست:** `--accent`/`--accent-foreground` سبز → طلایی؛ `--color-teal-2` #8a6a1f (AA روی bone)؛ `--color-sand` #e0c175؛ ۱۹ مورد text-white روی bg-teal → text-ink؛ عنوان تکراری برند در /appointment و /privacy؛ لینک فوتر به best-jaw-surgeon-tehran.
+- مستند کامل: `docs/seo/blog-topics-and-technical-2026-12-17.md` — تأیید: QA صفر خطا، بیلد موفق، تست HTML ساخته‌شده. دیپلوی نشد (شاخهٔ کاری؛ merge به main = دیپلوی).

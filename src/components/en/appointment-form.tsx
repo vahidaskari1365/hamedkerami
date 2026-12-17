@@ -184,7 +184,7 @@ export function EnAppointmentForm() {
         {/* ---------- گام ۱: پزشک ---------- */}
         <section aria-labelledby="en-appt-doctor">
           <h2 id="en-appt-doctor" className="flex items-center gap-2 text-base font-black text-ink">
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-teal text-xs font-black text-white">1</span>
+            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-teal text-xs font-black text-ink">1</span>
             Choose your doctor
           </h2>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -223,7 +223,7 @@ export function EnAppointmentForm() {
         {/* ---------- گام ۲: روز ---------- */}
         <section aria-labelledby="en-appt-date">
           <h2 id="en-appt-date" className="flex items-center gap-2 text-base font-black text-ink">
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-teal text-xs font-black text-white">2</span>
+            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-teal text-xs font-black text-ink">2</span>
             Preferred date
           </h2>
           <div className="mt-4 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-ink/10">
@@ -262,7 +262,7 @@ export function EnAppointmentForm() {
         {/* ---------- گام ۳: اطلاعات ---------- */}
         <section aria-labelledby="en-appt-form">
           <h2 id="en-appt-form" className="flex items-center gap-2 text-base font-black text-ink">
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-teal text-xs font-black text-white">3</span>
+            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-teal text-xs font-black text-ink">3</span>
             Your details
           </h2>
 

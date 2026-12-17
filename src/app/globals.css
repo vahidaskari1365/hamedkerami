@@ -97,9 +97,9 @@
   --color-bone: #f6f3ea;
   --color-bone-2: #ece8db;
   --color-teal: #c9a13b;
-  --color-teal-2: #a5822c;
+  --color-teal-2: #8a6a1f;
   --color-teal-3: #7c6120;
-  --color-sand: #5c9e8b;
+  --color-sand: #e0c175;
   --color-gold-soft: #e9cf87;
   --color-verdigris: #5c9e8b;
 }
@@ -123,8 +123,8 @@ html {
   --secondary-foreground: #171812;
   --muted: #ece8db;
   --muted-foreground: #6b6a5c;
-  --accent: #e9f0ea;
-  --accent-foreground: #2f6353;
+  --accent: #f5eeda;
+  --accent-foreground: #6b5320;
   --destructive: #b3392f;
   --border: #e3ddca;
   --input: #e3ddca;
@@ -648,4 +648,16 @@ html.pwa-standalone .pwa-pill {
 .en-root .ltr-num {
   direction: ltr;
   unicode-bidi: embed;
+}
+
+/* ============ LineReveal — ورود تیتر بدون وابستگی به JS (LCP) ============ */
+@keyframes line-reveal {
+  from { transform: translateY(36%) rotate(1deg); }
+  to { transform: translateY(0) rotate(0); }
+}
+.line-reveal {
+  animation: line-reveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .line-reveal { animation: none; }
 }

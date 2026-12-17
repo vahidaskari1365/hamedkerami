@@ -180,7 +180,7 @@ export function ContactPage() {
                 <button
                   type="submit"
                   disabled={sending}
-                  className="mt-2 h-13 rounded-full bg-teal py-4 text-base font-bold text-white shadow-lg shadow-teal/25 transition hover:bg-teal-2 disabled:opacity-60"
+                  className="mt-2 h-13 rounded-full bg-teal py-4 text-base font-bold text-ink shadow-lg shadow-teal/25 transition hover:bg-teal-2 disabled:opacity-60"
                 >
                   {sending ? "در حال ارسال..." : "ارسال پیام"}
                 </button>

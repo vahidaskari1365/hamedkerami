@@ -6,6 +6,7 @@ import { useMemo, useState } from "react";
 import { Reveal } from "@/components/cinematic";
 import { PageHero } from "@/components/pages/about";
 import { useContent } from "@/lib/content-context";
+import { BLOG_TOPICS, topicHref } from "@/lib/blog-topics";
 
 /* ============================================================
    صفحه وبلاگ — لیست مقالات با لینک واقعی به /blog/<slug>
@@ -57,6 +58,31 @@ export function BlogPage() {
 
       <section className="bg-bone py-20" aria-label="لیست مقالات">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          {/* ───── هاب‌های موضوعی (SEO ساختاری + SXO) ───── */}
+          <nav aria-label="موضوع‌های وبلاگ" className="mb-10">
+            <p className="mb-3 text-sm font-black text-foreground/80">موضوع‌ها را ببینید:</p>
+            <ul className="flex flex-wrap gap-2">
+              {BLOG_TOPICS.map((t) => (
+                <li key={t.slug}>
+                  <Link
+                    href={topicHref(t.slug)}
+                    className="inline-block rounded-full bg-card px-4 py-2 text-xs font-bold text-foreground/75 ring-1 ring-ink/10 transition hover:text-teal-3 hover:ring-teal/40"
+                  >
+                    {t.label}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link
+                  href="/blog/topics"
+                  className="inline-block rounded-full bg-teal/12 px-4 py-2 text-xs font-bold text-teal-3 ring-1 ring-teal/25 transition hover:bg-teal/20"
+                >
+                  همهٔ موضوع‌ها
+                </Link>
+              </li>
+            </ul>
+          </nav>
+
           {/* ───── باکس جستجوی مقالات (SXO) ───── */}
           <div className="relative z-10 mb-10">
             <label htmlFor="blog-search" className="mb-3 block text-sm font-black text-foreground/80">

@@ -86,7 +86,7 @@ export function BeforeAfter({
             قبل
           </span>
         </div>
-        <span className="absolute top-4 right-4 rounded-full bg-teal/90 px-3.5 py-1.5 text-xs font-extrabold text-white shadow-lg backdrop-blur">
+        <span className="absolute top-4 right-4 rounded-full bg-teal/90 px-3.5 py-1.5 text-xs font-extrabold text-ink shadow-lg backdrop-blur">
           بعد
         </span>
 

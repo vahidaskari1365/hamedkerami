@@ -8,7 +8,7 @@ import { ShieldCheck, Stethoscope, AlertTriangle, Database, Eye, UserRoundCheck 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "حریم خصوصی و سلب مسئولیت پزشکی | دکتر حامد کرمانی",
+  title: { absolute: "حریم خصوصی و سلب مسئولیت پزشکی | دکتر حامد کرمانی" },
   description:
     "سیاست حریم خصوصی سایت دکتر حامد کرمانی؛ اینکه چه اطلاعاتی جمع‌آوری می‌شود، چگونه محافظت می‌شود و سلب مسئولیت پزشکی محتوای سلامت‌محور سایت.",
   alternates: { canonical: "/privacy" },

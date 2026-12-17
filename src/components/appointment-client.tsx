@@ -230,7 +230,7 @@ export function AppointmentClient() {
         {/* ---------- گام ۱: انتخاب پزشک ---------- */}
         <section aria-labelledby="appt-doctor">
           <h2 id="appt-doctor" className="flex items-center gap-2 text-base font-black text-ink">
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-teal text-xs font-black text-white">۱</span>
+            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-teal text-xs font-black text-ink">۱</span>
             انتخاب پزشک
           </h2>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -281,7 +281,7 @@ export function AppointmentClient() {
         {/* ---------- گام ۲: تقویم شمسی ---------- */}
         <section aria-labelledby="appt-calendar">
           <h2 id="appt-calendar" className="flex items-center gap-2 text-base font-black text-ink">
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-teal text-xs font-black text-white">۲</span>
+            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-teal text-xs font-black text-ink">۲</span>
             انتخاب روز
           </h2>
           <div className="mt-4 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-ink/10 sm:p-5">
@@ -344,7 +344,7 @@ export function AppointmentClient() {
                       aria-pressed={selected}
                       className={`relative aspect-square rounded-xl text-[13px] font-bold transition ${
                         selected
-                          ? "bg-teal text-white shadow-md shadow-teal/30"
+                          ? "bg-teal text-ink shadow-md shadow-teal/30"
                           : cell.disabled
                             ? "cursor-not-allowed text-foreground/20"
                             : "bg-bone/70 text-foreground/80 hover:bg-teal/10 hover:text-teal"
@@ -388,7 +388,7 @@ export function AppointmentClient() {
         {/* ---------- گام ۳: بازه ساعت و اطلاعات ---------- */}
         <section aria-labelledby="appt-form">
           <h2 id="appt-form" className="flex items-center gap-2 text-base font-black text-ink">
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-teal text-xs font-black text-white">۳</span>
+            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-teal text-xs font-black text-ink">۳</span>
             بازه ساعت و اطلاعات تماس
           </h2>
 

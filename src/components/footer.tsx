@@ -63,6 +63,14 @@ export function Footer({
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  href="/best-jaw-surgeon-tehran"
+                  className={`transition hover:text-white ${pathname === "/best-jaw-surgeon-tehran" ? "text-teal" : ""}`}
+                >
+                  بهترین جراح فک و صورت
+                </Link>
+              </li>
             </ul>
           </nav>
 
@@ -108,7 +116,7 @@ export function Footer({
             </ul>
             <a
               href={`tel:${SITE.phone}`}
-              className="mt-6 inline-block rounded-full bg-teal px-6 py-3 text-sm font-bold text-white shadow-lg shadow-teal/25 transition hover:bg-teal-2"
+              className="mt-6 inline-block rounded-full bg-teal px-6 py-3 text-sm font-bold text-ink shadow-lg shadow-teal/25 transition hover:bg-teal-2"
             >
               مشاوره تلفنی در تمام ایام هفته
             </a>

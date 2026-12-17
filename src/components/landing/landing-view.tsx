@@ -120,7 +120,7 @@ function SectionBody({ s }: { s: LandingSectionData }) {
           </p>
           <a
             href={`tel:${SITE_INFO.phone}`}
-            className="rounded-full bg-teal px-6 py-3 text-xs font-black text-white transition hover:bg-teal-2"
+            className="rounded-full bg-teal px-6 py-3 text-xs font-black text-ink transition hover:bg-teal-2"
           >
             تماس با مطب: <span dir="ltr">{SITE_INFO.phoneDisplay}</span>
           </a>

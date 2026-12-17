@@ -1,6 +1,7 @@
 import { getPublishedPosts } from "@/lib/blog-posts";
 import { EN_ARTICLES } from "@/lib/en-articles";
 import { SITE, NAV } from "@/lib/data";
+import { BLOG_TOPICS, topicHref } from "@/lib/blog-topics";
 
 /* ============================================================
    /llms.txt — داینامیک از دیتابیس (AIO: AI Indexing)
@@ -42,6 +43,11 @@ ${NAV.map((n) => `- [${n.label}](${SITE.url}${n.path === "/" ? "" : n.path})`).j
 
 ${EN_ARTICLES.map((a) => `- [${a.title}](${SITE.url}/en/blog/${a.slug}) — ${a.excerpt}`).join("\n")}
 - [Jaw Surgery in Iran — main landing](${SITE.url}/en/jaw-surgery-in-iran) — costs, process, visa letter, 10–14 day stay, online follow-up.
+
+## هاب‌های موضوعی وبلاگ (۱۰ خوشه)
+
+${BLOG_TOPICS.map((t) => `- [${t.h1}](${SITE.url}${topicHref(t.slug)}) — ${t.description}`).join("\n")}
+- [فهرست همهٔ موضوع‌ها](${SITE.url}/blog/topics)
 
 ## مقالات وبلاگ (${posts.length} مقاله — به طور خودکار به روز می شود)
 

@@ -87,7 +87,11 @@ export function ContentProvider({
         })
         .catch(() => {});
     };
-    load();
+    /* اگر محتوای رندرشده سروری از قبل هست، همان کافی است — fetch دوبارهٔ
+       /api/content با no-store هم پیلود تکراری می‌فرستاد و هم به ازای هر
+       بازدید یک کوئری DB می‌زد (CWV/هزینه). فقط وقتی سرور محتوا نداده
+       (یا ادمین تازه تغییر داده) load صدا زده می‌شود. */
+    if (!initialContent) load();
     refreshFn = load;
     return () => {
       alive = false;

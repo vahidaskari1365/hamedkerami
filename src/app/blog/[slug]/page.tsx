@@ -17,6 +17,8 @@ import { LandingCtaBand } from "@/components/landing/landing-chrome";
 import { getBlogPost, getPublishedPosts } from "@/lib/blog-posts";
 import { parseArticle } from "@/lib/article-extras";
 import { keywordsForSlug } from "@/lib/seo-keywords";
+import { EN_ARTICLES } from "@/lib/en-articles";
+import { classifyTopic, topicHref } from "@/lib/blog-topics";
 import { db } from "@/lib/db";
 import { SITE } from "@/lib/data";
 
@@ -82,10 +84,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = await getBlogPost(slug);
   if (!post) return {};
   const url = `${SITE.url}/blog/${slug}`;
+  /* تقارن hreflang: فقط برای مقاله‌هایی که معادل انگلیسی (/en/blog/*) دارند —
+     تگ برگشتی لازم است وگرنه گوگل جفت دوزبانه را نادیده می‌گیرد */
+  const en = EN_ARTICLES.find((a) => a.fa.href === `/blog/${slug}`);
+  const languages = en
+    ? {
+        fa: `/blog/${slug}`,
+        en: `/en/blog/${en.slug}`,
+        "x-default": en.xDefaultFa === false ? `/en/blog/${en.slug}` : `/blog/${slug}`,
+      }
+    : undefined;
   return {
     title: { absolute: serpTitle(post.title) },
     description: serpDescription(post.excerpt),
-    alternates: { canonical: `/blog/${slug}` },
+    alternates: languages
+      ? { canonical: `/blog/${slug}`, languages }
+      : { canonical: `/blog/${slug}` },
     openGraph: {
       type: "article",
       title: post.title,
@@ -122,6 +136,7 @@ export default async function BlogArticlePage({ params }: Props) {
 
   /* تحلیل ساختاری — AEO/GEO/SXO */
   const extras = parseArticle(post.body);
+  const topic = classifyTopic(slug, post.title);
 
   /* شمارش بازدید واقعی (PageView) — خطا نادیده گرفته می‌شود */
   let views = 0;
@@ -226,9 +241,13 @@ export default async function BlogArticlePage({ params }: Props) {
             {post.title}
           </h1>
           <div className="mt-5 flex flex-wrap items-center gap-3 text-xs text-white/60">
-            <span className="rounded-full bg-teal/15 px-4 py-1.5 font-bold text-teal">
-              جراحی فک و صورت
-            </span>
+            <Link
+              href={topicHref(topic.slug)}
+              className="rounded-full bg-teal/15 px-4 py-1.5 font-bold text-teal transition hover:bg-teal/25"
+              title={`همهٔ مقاله‌های موضوع ${topic.label}`}
+            >
+              {topic.label}
+            </Link>
             <span className="rounded-full bg-white/10 px-4 py-1.5">زمان مطالعه: {extras.readMinutes} دقیقه</span>
             {views > 0 ? (
               <span className="rounded-full bg-white/10 px-4 py-1.5">

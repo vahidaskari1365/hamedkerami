@@ -197,7 +197,7 @@ function FaqAccordion({ items }: { items: Array<{ q: string; a: string }> }) {
               </h3>
             </span>
             <span
-              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink/5 text-ink/60 transition group-open:rotate-45 group-open:bg-teal group-open:text-white"
+              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink/5 text-ink/60 transition group-open:rotate-45 group-open:bg-teal group-open:text-ink"
               aria-hidden
             >
               +

@@ -585,7 +585,7 @@ function PortfolioSection() {
         <Reveal delay={0.15} className="mt-12 text-center">
           <Link
             href="/gallery"
-            className="inline-block rounded-full bg-teal px-8 py-4 text-sm font-bold text-ink shadow-lg shadow-teal/30 transition hover:bg-teal-2 hover:text-white"
+            className="inline-block rounded-full bg-teal px-8 py-4 text-sm font-bold text-ink shadow-lg shadow-teal/30 transition hover:bg-teal-2 hover:text-ink"
           >
             مشاهده گالری کامل
           </Link>

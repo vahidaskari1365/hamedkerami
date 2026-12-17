@@ -95,7 +95,7 @@ function FloatingActions() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="گفتگو در واتسپ"
-        className="flex items-center justify-center rounded-full bg-teal p-3.5 text-white shadow-xl transition hover:scale-105 hover:bg-teal-2"
+        className="flex items-center justify-center rounded-full bg-teal p-3.5 text-ink shadow-xl transition hover:scale-105 hover:bg-teal-2"
       >
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
           <path d="M21 11.5a8.5 8.5 0 01-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1121 11.5z" />

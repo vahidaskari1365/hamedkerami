@@ -43,7 +43,7 @@ export async function LandingHeader() {
         <nav className="flex items-center gap-2" aria-label="ناوبری صفحات فرود">
           <a
             href={`tel:${SITE_INFO.phone}`}
-            className="hidden rounded-full bg-teal px-5 py-2.5 text-xs font-bold text-white transition hover:bg-teal-2 sm:block"
+            className="hidden rounded-full bg-teal px-5 py-2.5 text-xs font-bold text-ink transition hover:bg-teal-2 sm:block"
           >
             رزرو مشاوره: <span dir="ltr">{SITE_INFO.phoneDisplay}</span>
           </a>
@@ -61,10 +61,10 @@ export async function LandingHeader() {
 
 export function LandingCtaBand({ title, desc }: { title: string; desc: string }) {
   return (
-    <section className="bg-teal py-14 text-white" aria-label="درخواست مشاوره">
+    <section className="bg-teal py-14 text-ink" aria-label="درخواست مشاوره">
       <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
         <h2 className="text-2xl font-black sm:text-3xl">{title}</h2>
-        <p className="mx-auto mt-4 max-w-2xl text-sm leading-8 text-white/85 sm:text-base">{desc}</p>
+        <p className="mx-auto mt-4 max-w-2xl text-sm leading-8 text-ink/80 sm:text-base">{desc}</p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
           <a
             href={`tel:${SITE_INFO.phone}`}
@@ -81,7 +81,7 @@ export function LandingCtaBand({ title, desc }: { title: string; desc: string })
             ارسال رادیوگرافی در واتسپ
           </a>
         </div>
-        <p className="mt-5 text-xs text-white/70">{SITE_INFO.hours} — پنجشنبه و جمعه تعطیل</p>
+        <p className="mt-5 text-xs text-ink/70">{SITE_INFO.hours} — پنجشنبه و جمعه تعطیل</p>
       </div>
     </section>
   );
@@ -157,7 +157,7 @@ export function LandingHero({
         <div className="mt-8 flex flex-wrap gap-4">
           <a
             href={`tel:${SITE_INFO.phone}`}
-            className="rounded-full bg-teal px-7 py-3.5 text-sm font-black text-white shadow-lg shadow-teal/30 transition hover:bg-teal-2"
+            className="rounded-full bg-teal px-7 py-3.5 text-sm font-black text-ink shadow-lg shadow-teal/30 transition hover:bg-teal-2"
           >
             رزرو مشاوره: <span dir="ltr">{SITE_INFO.phoneDisplay}</span>
           </a>
@@ -221,7 +221,7 @@ export function LandingSteps({ steps }: { steps: string[] }) {
     <ol className="mt-8 space-y-5">
       {steps.map((s, i) => (
         <li key={i} className="flex items-start gap-4">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-teal text-sm font-black text-white" aria-hidden>
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-teal text-sm font-black text-ink" aria-hidden>
             {i + 1}
           </span>
           <p className="pt-1.5 text-[15px] leading-8 text-foreground/75">{s}</p>
