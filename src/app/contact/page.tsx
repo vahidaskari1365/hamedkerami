@@ -4,7 +4,7 @@ import { ContactPage } from "@/components/pages/contact";
 import { JsonLdScript, breadcrumbLd } from "@/components/schema";
 import { SITE } from "@/lib/data";
 
-export const dynamic = "force-dynamic";
+/* استاتیک کامل — فرم تماس کلاینت‌ساید است و به رندر سرور وابسته نیست. */
 
 export const metadata: Metadata = {
   title: { absolute: "تماس و رزرو نوبت | مطب دکتر حامد کرمانی — تهران، کشاورز" },

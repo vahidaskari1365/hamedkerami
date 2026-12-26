@@ -4,7 +4,7 @@ import { AboutPage } from "@/components/pages/about";
 import { JsonLdScript, breadcrumbLd } from "@/components/schema";
 import { SITE } from "@/lib/data";
 
-export const dynamic = "force-dynamic";
+/* استاتیک کامل — دیتای صفحه از lib/data می‌آید؛ رندر در بیلد انجام می‌شود. */
 
 export const metadata: Metadata = {
   title: { absolute: "درباره دکتر حامد کرمانی | رزومه، سوابق و مدارک جراح فک و صورت" },

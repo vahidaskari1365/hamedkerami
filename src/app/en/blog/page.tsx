@@ -14,7 +14,8 @@ import { SITE } from "@/lib/data";
    hreflang: fa → /blog
    ============================================================ */
 
-export const dynamic = "force-dynamic";
+/* ISR — فهرست مقالات دیتابیس با بازخوانی ۵ دقیقه‌ای؛ هم‌تراز با /blog فارسی. */
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: {

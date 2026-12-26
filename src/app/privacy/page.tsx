@@ -5,7 +5,7 @@ import { JsonLdScript, breadcrumbLd } from "@/components/schema";
 import { SITE } from "@/lib/data";
 import { ShieldCheck, Stethoscope, AlertTriangle, Database, Eye, UserRoundCheck } from "lucide-react";
 
-export const dynamic = "force-dynamic";
+/* استاتیک کامل — محتوای ثابت حقوقی. */
 
 export const metadata: Metadata = {
   title: { absolute: "حریم خصوصی و سلب مسئولیت پزشکی | دکتر حامد کرمانی" },

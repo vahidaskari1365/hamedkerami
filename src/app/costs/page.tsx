@@ -6,7 +6,10 @@ import { SITE } from "@/lib/data";
 import { COSTS_FAQ } from "@/lib/costs-faq";
 import { tehranToday, localIsoDay } from "@/lib/jalali";
 
-export const dynamic = "force-dynamic";
+/* ISR — دادهٔ صفحه ثابت است و تاریخ جلالی امروز هم ≤۲ دقیقه از واقعیت عقب
+   می‌ماند؛ force-dynamic قبلی هر خزش گوگل را با رندر کامل کند می‌کرد
+   (TTFB ~۱.۳s روی هاست اشتراکی) و بودجهٔ خزش را می‌سوخت. */
+export const revalidate = 120;
 
 export const metadata: Metadata = {
   title: { absolute: "هزینه جراحی فک و صورت و ایمپلنت دندان (۱۴۰۵) | تعرفه کامل" },

@@ -4,7 +4,8 @@ import { ServicesPage } from "@/components/pages/services";
 import { JsonLdScript, breadcrumbLd } from "@/components/schema";
 import { SITE } from "@/lib/data";
 
-export const dynamic = "force-dynamic";
+/* استاتیک کامل — دیتای صفحه از lib/data می‌آید؛ رندر در بیلد انجام و پاسخ
+   فوری سرو می‌شود (قبلاً force-dynamic بود و خزش را کند می‌کرد). */
 
 export const metadata: Metadata = {
   title: { absolute: "خدمات جراحی فک و صورت | ارتوگناتیک، جنیوپلاستی، بلفاروپلاستی و ایمپلنت" },
