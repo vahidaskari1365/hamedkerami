@@ -42,11 +42,11 @@ const FALLBACK_DAY = "2026-10-01";
    هر تغییر واقعی صفحه به‌روز کنید. */
 const PAGE_LASTMOD: Record<string, string> = {
   "/": "2026-12-06",
-  "/jaw-surgery": "2026-12-06",
+  "/jaw-surgery": "2026-12-28",
   "/surgery-care": "2026-12-06",
-  "/chin-surgery": "2026-12-06",
-  "/dental-implant": "2026-12-06",
-  "/implant-pasdaran": "2026-12-06",
+  "/chin-surgery": "2026-12-28",
+  "/dental-implant": "2026-12-28",
+  "/implant-pasdaran": "2026-12-28",
   "/best-jaw-surgeon-tehran": "2026-12-12",
   "/about": "2026-11-03",
   "/services": "2026-11-03",
