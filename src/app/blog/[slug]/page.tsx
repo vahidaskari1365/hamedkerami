@@ -19,6 +19,7 @@ import { parseArticle } from "@/lib/article-extras";
 import { keywordsForSlug } from "@/lib/seo-keywords";
 import { EN_ARTICLES } from "@/lib/en-articles";
 import { classifyTopic, topicHref } from "@/lib/blog-topics";
+import { relatedByTopic, readingPath, stepInPath } from "@/lib/internal-links";
 import { db } from "@/lib/db";
 import { SITE } from "@/lib/data";
 
@@ -131,7 +132,12 @@ export default async function BlogArticlePage({ params }: Props) {
   if (!post) notFound();
 
   const all = await getPublishedPosts();
-  const related = all.filter((p) => p.slug !== slug).slice(0, 3);
+  /* مقالات مرتبط موضوعی — هم‌خوشه‌ای‌ها با ترتیب مسیر مطالعه (Topic Clusters).
+     قبلاً «۳ مقالهٔ جدیدترین» بود که همهٔ مقاله‌ها به همان ۳ صفحه لینک
+     می‌دادند و اتوریتی توزیع نمی‌شد (ممیزی لینک‌سازی داخلی ۲۰۲۶/۱۲). */
+  const related = relatedByTopic(slug, all, 6);
+  const path = readingPath(slug, all);
+  const step = stepInPath(slug);
   const url = `${SITE.url}/blog/${slug}`;
 
   /* تحلیل ساختاری — AEO/GEO/SXO */
@@ -296,6 +302,58 @@ export default async function BlogArticlePage({ params }: Props) {
             <ArticleTocMobile items={extras.toc} />
             <ArticleBody sections={extras.sections} />
 
+            {/* باند لینک‌سازی داخلی — مقاله ← هاب موضوعی ← صفحهٔ خدمت خوشه.
+               هر مقاله به مانی‌پیجِ خوشهٔ خودش لینک می‌دهد تا اتوریتی ~۸۰
+               مقاله به صفحات خدمت منتقل شود (ممیزی ۲۰۲۶/۱۲: اکثر مقاله‌ها
+               حتی یک لینک متنی به /jaw-surgery و امثال آن نداشتند). */}
+            <div className="mt-10 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-teal/20" dir="rtl">
+              <p className="text-xs font-black tracking-wide text-teal-3">ادامهٔ مسیر مطالعه</p>
+              <h2 className="mt-2 text-lg font-black text-ink">
+                خوشهٔ «{topic.label}»{step.step ? ` — گام ${step.step.toLocaleString("fa-IR")} از ${step.total.toLocaleString("fa-IR")}` : ""}
+              </h2>
+              <div className="mt-4 space-y-3 text-sm leading-8 text-foreground/80">
+                <p>
+                  راهنمای کامل این موضوع:{" "}
+                  <Link
+                    href={topicHref(topic.slug)}
+                    className="font-bold text-teal-3 underline decoration-teal/30 underline-offset-4 transition hover:decoration-teal"
+                  >
+                    {topic.h1}
+                  </Link>
+                </p>
+                <p>
+                  صفحهٔ خدمت مرتبط: {" "}
+                  <Link
+                    href={topic.landing.href}
+                    className="font-bold text-teal-3 underline decoration-teal/30 underline-offset-4 transition hover:decoration-teal"
+                  >
+                    {topic.landing.label}
+                  </Link>
+                </p>
+                {path.next ? (
+                  <p>
+                    گام بعدی در مسیر مطالعه: {" "}
+                    <Link
+                      href={`/blog/${path.next.slug}`}
+                      className="font-bold text-teal-3 underline decoration-teal/30 underline-offset-4 transition hover:decoration-teal"
+                    >
+                      {path.next.title}
+                    </Link>
+                  </p>
+                ) : path.prev ? (
+                  <p>
+                    گام قبلی در مسیر مطالعه: {" "}
+                    <Link
+                      href={`/blog/${path.prev.slug}`}
+                      className="font-bold text-teal-3 underline decoration-teal/30 underline-offset-4 transition hover:decoration-teal"
+                    >
+                      {path.prev.title}
+                    </Link>
+                  </p>
+                ) : null}
+              </div>
+            </div>
+
             {/* برچسب‌های کلیدواژه — نسخه مرئی BlogPosting.keywords
                (هم‌راستایی محتوای مرئی با اسکیما — SEO/AEO) */}
             <KeywordTags keywords={keywordsForSlug(slug)} />
@@ -338,7 +396,7 @@ export default async function BlogArticlePage({ params }: Props) {
         desc="تشخیص دقیق تنها پس از معاینه و تصویربرداری امکان‌پذیر است. برای رزرو نوبت یا ارسال رادیوگرافی در واتسپ با مطب در تماس باشید."
       />
 
-      {/* مقالات مرتبط — لینک‌سازی داخلی */}
+      {/* مقالات مرتبط موضوعی — لینک‌سازی داخلی خوشه‌ای (۶ مقاله هم‌خوشه) */}
       {related.length ? (
         <section className="bg-bone py-16" aria-label="مقالات مرتبط">
           <div className="mx-auto max-w-5xl px-4 sm:px-6">
