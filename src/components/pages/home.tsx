@@ -34,6 +34,7 @@ import {
 import { LandingVideos } from "@/components/landing/landing-videos";
 import { APARAT_CHANNEL, HIGHLIGHT_VIDEOS } from "@/lib/videos";
 import { useContent } from "@/lib/content-context";
+import { BLOG_TOPICS, topicHref } from "@/lib/blog-topics";
 
 /* ================= HERO — Kinpaku lacquer ================= */
 function Hero() {
@@ -511,6 +512,25 @@ function BlogTeaser() {
             </Reveal>
           ))}
         </div>
+
+        {/* هاب‌های موضوعی وبلاگ — لینک‌سازی داخلی از صفحهٔ اصلی به ۱۰ خوشه
+            (Topic Clusters: اتوریتی صفحهٔ اصلی به هاب‌ها منتقل می‌شود و
+            مسیر کاربر از «مقالهٔ تکی» به «خوشهٔ کامل» کوتاه‌تر می‌شود) */}
+        <nav
+          aria-label="موضوعات وبلاگ"
+          className="mt-10 flex flex-wrap items-center justify-center gap-3"
+        >
+          {BLOG_TOPICS.map((t) => (
+            <Link
+              key={t.slug}
+              href={topicHref(t.slug)}
+              title={`همهٔ مقاله‌های موضوع ${t.label}`}
+              className="rounded-full border border-ink/12 bg-white px-5 py-2.5 text-sm font-bold text-foreground/75 transition hover:border-teal hover:bg-teal/5 hover:text-teal-2"
+            >
+              {t.label}
+            </Link>
+          ))}
+        </nav>
       </div>
     </section>
   );
@@ -901,7 +921,7 @@ function KeyAnswersSection() {
             </table>
           </div>
           <p className="mt-4 text-xs leading-6 text-foreground/50">
-            تعرفه‌ها تقریبی است و هزینهٔ نهایی پس از معاینه و برنامه‌ریزی اعلام می‌شود — فهرست کامل:{" "}
+            تعرفه‌ها تقریبی است و هزینهٔ نهایی پس از معاینه و برنامه‌ریزی اعلام می‌شود — فهرست کامل: {" "}
             <Link href="/costs" className="font-bold text-teal-2 underline decoration-teal/40 underline-offset-4 hover:text-teal">
               تعرفه کامل جراحی فک و ایمپلنت
             </Link>
